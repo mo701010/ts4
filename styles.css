@@ -1,0 +1,567 @@
+:root {
+    --bg-dark: #111827;
+    --bg-light: #f3f4f6;
+    --accent: #facc15;
+    --accent-soft: rgba(250, 204, 21, 0.14);
+    --text-main: #0f172a;
+    --text-soft: #6b7280;
+    --text-light: #e5e7eb;
+    --radius: 16px;
+    --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.18);
+    --max-width: 1120px;
+}
+
+/* BASIC */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--text-light);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logo-main {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 18px;
+}
+
+.logo-sub {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #9ca3af;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.nav a {
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+    background: rgba(148, 163, 184, 0.2);
+}
+
+.nav-cta {
+    background: var(--accent);
+    color: #1f2933;
+    font-weight: 600;
+}
+
+.nav-cta:hover {
+    background: #fde047;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-light);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 70vh;
+    color: #f9fafb;
+    background-image: url("images/dom-224038_1280.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.22), transparent 55%),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.96));
+}
+
+.hero-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+    gap: 32px;
+    padding: 80px 16px;
+}
+
+.hero-text h1 {
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 12px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    max-width: 540px;
+    color: #e5e7eb;
+}
+
+.hero-actions {
+    margin: 24px 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.hero-highlights li {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* HERO CARD */
+
+.hero-card {
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 24px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+.hero-card h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.hero-card p {
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.mini-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 18px;
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+.mini-list li::before {
+    content: "• ";
+    color: var(--accent);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.06s;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #111827;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4);
+}
+
+.btn.primary:hover {
+    background: #fde047;
+    transform: translateY(-1px);
+}
+
+.btn.ghost {
+    border: 1px solid rgba(156, 163, 175, 0.7);
+    color: #e5e7eb;
+    background: rgba(15, 23, 42, 0.7);
+}
+
+.btn.ghost:hover {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+.btn.fullwidth {
+    width: 100%;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 64px 0;
+}
+
+.section.bg-light {
+    background: var(--bg-light);
+}
+
+.section.bg-dark {
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.section-title.light {
+    color: #f9fafb;
+}
+
+.section-intro {
+    margin: 0 0 28px;
+    max-width: 560px;
+    color: var(--text-soft);
+}
+
+.section.bg-dark .section-intro {
+    color: #9ca3af;
+}
+
+/* MINI MAP */
+
+.mini-map-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.7fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.mini-map {
+    height: 260px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-image: url("images/utrecht-stad-nacht.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+.mini-map::after {
+    content: "Utrecht centrum – live ritten";
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    font-size: 12px;
+    color: #e5e7eb;
+    border: 1px solid rgba(148, 163, 184, 0.75);
+}
+
+/* GRID */
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.price-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* CARDS */
+
+.card {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+.bg-light .card {
+    background: #ffffff;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card ul {
+    padding-left: 18px;
+    margin: 10px 0 0;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.6fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.about-highlight {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px dashed rgba(250, 204, 21, 0.6);
+    font-size: 14px;
+}
+
+.about-photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr;
+    gap: 16px;
+}
+
+.about-photo-large,
+.about-photo-small {
+    border-radius: 24px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+}
+
+.about-photo-large {
+    height: 260px;
+    background-image: url("images/dom-224038_1280.jpg");
+}
+
+.about-photo-stack {
+    display: grid;
+    gap: 14px;
+}
+
+.about-photo-small {
+    height: 120px;
+    background-image: url("images/utrecht-stad-nacht.jpg");
+}
+
+/* REVIEWS */
+
+.review {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    font-size: 14px;
+    position: relative;
+}
+
+.review::before {
+    content: "★ ★ ★ ★ ★";
+    display: block;
+    color: #fbbf24;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.review-name {
+    display: block;
+    margin-top: 10px;
+    color: var(--text-soft);
+}
+
+/* CONTACT */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+    gap: 32px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    font-size: 14px;
+}
+
+.contact-list li + li {
+    margin-top: 6px;
+}
+
+.contact-list a {
+    text-decoration: underline;
+}
+
+.contact-form {
+    background: #0b1220;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.contact-form label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #e5e7eb;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: #020617;
+    color: #f9fafb;
+    font: inherit;
+}
+
+.contact-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 18px 0 24px;
+    background: #020617;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-small {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 88px;
+    }
+
+    .hero-card {
+        order: -1;
+    }
+
+    .mini-map-wrapper,
+    .about-layout,
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services-grid,
+    .price-grid,
+    .review-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-photo-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-photo-large {
+        height: 220px;
+    }
+}
+
+@media (max-width: 720px) {
+    .nav {
+        position: absolute;
+        inset: 64px 0 auto 0;
+        padding: 10px 16px 14px;
+        background: rgba(15, 23, 42, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .nav.nav-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+}
